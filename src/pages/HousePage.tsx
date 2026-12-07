@@ -7,6 +7,15 @@ import { ContactLinks } from '../components/ContactLinks'
 import { Arrow } from '../components/Arrow'
 import styles from './HousePage.module.css'
 
+const houseAmenities = [
+  'Отопление',
+  'Постельное бельё и полотенца',
+  'Кухня с техникой',
+  'Холодильник',
+  'Wi-Fi и ТВ',
+  'Душ и горячая вода',
+]
+
 interface HousePageProps {
   house: House
   visualRef: RefObject<HTMLDivElement | null>
@@ -31,8 +40,8 @@ export function HousePage({ house, visualRef, hidden }: HousePageProps) {
           <div>
             <p data-reveal>{house.description}</p>
             <p className={styles.pending} data-reveal>
-              Позвоните нам: подскажем, подойдёт ли дом для вашей компании, уточним стоимость,
-              свободные даты и условия проживания.
+              Позвоните нам: подскажем, подойдёт ли дом для вашей компании, уточним свободные даты и
+              условия проживания.
             </p>
             <ContactLinks houseName={house.name} />
           </div>
@@ -51,6 +60,34 @@ export function HousePage({ house, visualRef, hidden }: HousePageProps) {
           <path d="M240 9C224 19 224 29 240 39C256 29 256 19 240 9ZM240 17V31" />
         </svg>
       </div>
+      <section className={styles.details} aria-labelledby="house-amenities">
+        <div className={styles.amenitiesPanel}>
+          <h2 id="house-amenities">Удобства в доме</h2>
+          <p className={styles.capacity}>{house.capacity}</p>
+          <ul className={styles.amenitiesList}>
+            {houseAmenities.map((amenity) => (
+              <li key={amenity}>{amenity}</li>
+            ))}
+          </ul>
+        </div>
+        <div className={styles.rulesPanel}>
+          <h2>Правила проживания</h2>
+          <dl>
+            <div>
+              <dt>Заезд и выезд</dt>
+              <dd>Заезд до 12:00, выезд до 15:00. Время согласовывается индивидуально.</dd>
+            </div>
+            <div>
+              <dt>Питомцы</dt>
+              <dd>Можно с определённым видом питомцев (согласовать заранее).</dd>
+            </div>
+            <div>
+              <dt>Курение</dt>
+              <dd>В домиках курить нельзя.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
       <HouseGallery house={house} />
     </article>
   )

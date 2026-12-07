@@ -193,43 +193,62 @@
   line-height: 1.5;
   margin: 28px 0 0;
 }
-.marquee {
-  overflow: hidden;
-  margin-top: 54px;
-  background: #fff;
+.amenities {
+  margin: clamp(24px, 4vw, 54px) var(--gutter) 0;
+  padding: clamp(20px, 3vw, 40px);
+  background: #dfe6dc;
+  border-radius: 20px;
   color: var(--forest);
-  padding: 14px 0;
 }
-.marqueeTrack {
-  display: flex;
-  width: max-content;
-  animation: drift 85s linear infinite;
+.amenities h2 {
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 400;
+  margin: 0 0 18px;
 }
-.marqueeGroup {
+.amenities ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 30px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.amenities li {
   display: flex;
   align-items: center;
-  gap: 32px;
-  padding-right: 32px;
-  flex-shrink: 0;
+  gap: 12px;
+  line-height: 1.35;
 }
-.marqueeItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 32px;
-  white-space: nowrap;
-  font-family: var(--heading-font);
-  font-size: clamp(18px, 1.65vw, 24px);
-  line-height: 1.5;
+.amenityIcon {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 4vw, 60px);
+  aspect-ratio: 1;
+  flex: none;
+  background: var(--lime);
+  border-radius: 14px;
 }
-.marqueeItem svg {
-  width: 25px;
-  height: 28px;
-  flex-shrink: 0;
-  opacity: 0.75;
+.amenityIcon svg {
+  width: 27px;
+  height: 27px;
 }
-@keyframes drift {
-  to {
-    transform: translateX(-50%);
+@media (max-width: 1100px) {
+  .amenities ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .amenities ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+}
+@media (max-width: 440px) {
+  .amenities li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 15px;
   }
 }
 .place {
@@ -310,10 +329,6 @@
   .intro :global(.button-secondary) {
     min-height: 48px;
   }
-  .marquee {
-    padding-block: 12px;
-    margin-top: 36px;
-  }
   .place,
   .invitation {
     padding: 80px var(--gutter);
@@ -352,24 +367,6 @@
     align-items: baseline;
     gap: 16px;
     flex-wrap: wrap;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marqueeTrack {
-    animation: none;
-    width: auto;
-  }
-  .marqueeGroup {
-    flex-wrap: wrap;
-    padding: 0 var(--gutter);
-    gap: 16px;
-  }
-  .marqueeGroup + .marqueeGroup {
-    display: none;
-  }
-  .marqueeItem {
-    white-space: normal;
-    gap: 16px;
   }
 }
 
@@ -598,11 +595,6 @@
   .intro {
     padding-left: calc(var(--gutter) + 28px);
   }
-}
-
-.marqueeGroup {
-  min-width: 100vw;
-  justify-content: space-around;
 }
 
 .placeBody > * {

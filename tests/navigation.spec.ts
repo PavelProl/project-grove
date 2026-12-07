@@ -59,13 +59,15 @@ test('a direct house URL and return work without a preceding catalog visit', asy
 })
 
 test('gallery navigates each photo and finishes at the right edge', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(houseUrl)
   await expect(page.getByRole('dialog', { name: 'Добро пожаловать в Рощу' })).toHaveCount(0)
   const gallery = page.getByRole('region', {
     name: 'Фотографии дома, можно прокручивать по горизонтали',
   })
   const images = gallery.getByRole('img')
-  await expect(images).toHaveCount(9)
+  const photoCount = 40
+  await expect(images).toHaveCount(photoCount)
   await gallery.scrollIntoViewIfNeeded()
   const expectLoadedPhoto = async (index: number) => {
     await expect
@@ -85,7 +87,10 @@ test('gallery navigates each photo and finishes at the right edge', async ({ pag
   expect(Math.abs(leadingGap)).toBeLessThan(3)
   const next = page.getByRole('button', { name: 'Следующее фото' })
   const previous = page.getByRole('button', { name: 'Предыдущее фото' })
-  const ranges = Array.from({ length: 9 }, (_, i) => `${String(i + 1).padStart(2, '0')} / 09`)
+  const ranges = Array.from(
+    { length: photoCount },
+    (_, i) => `${String(i + 1).padStart(2, '0')} / ${photoCount}`,
+  )
   const counter = page.locator('[aria-live="polite"]')
 
   await expect(counter).toHaveText(ranges[0])
@@ -134,11 +139,11 @@ test('gallery keeps the first photo selected when the viewport changes', async (
   })
   const counter = page.locator('[aria-live="polite"]')
   await gallery.scrollIntoViewIfNeeded()
-  await expect(counter).toHaveText('01 / 09')
+  await expect(counter).toHaveText('01 / 40')
   await page.setViewportSize({ width: 390, height: 844 })
-  await expect(counter).toHaveText('01 / 09')
+  await expect(counter).toHaveText('01 / 40')
   await page.setViewportSize({ width: 1440, height: 1000 })
-  await expect(counter).toHaveText('01 / 09')
+  await expect(counter).toHaveText('01 / 40')
 })
 
 test('reduced motion and keyboard activation remain usable', async ({ page }) => {

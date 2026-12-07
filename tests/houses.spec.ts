@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 
 const cases = [
-  { id: 'large-log-house', name: 'Усадьба Парная', count: 9, folder: 'large-house' },
-  { id: 'medium-house', name: 'Лад', count: 19, folder: 'medium-house' },
-  { id: 'small-house', name: 'Тишь и Гладь', count: 14, folder: 'small-house' },
+  { id: 'large-log-house', name: 'Усадьба Парная', count: 40, folder: 'large' },
+  { id: 'medium-house', name: 'Лад', count: 23, folder: 'medium' },
+  { id: 'small-house', name: 'Тишь и Гладь', count: 36, folder: 'small' },
 ]
 
 for (const house of cases) {
@@ -37,7 +37,7 @@ for (const house of cases) {
     for (const photo of await photos.all()) {
       await photo.scrollIntoViewIfNeeded()
       const image = photo.getByRole('img')
-      await expect(image).toHaveAttribute('src', new RegExp(`/assets/${house.folder}/`))
+      await expect(image).toHaveAttribute('src', new RegExp(`/assets/stays/${house.folder}/`))
       await expect
         .poll(() =>
           image.evaluate((img: HTMLImageElement) => {
@@ -82,10 +82,10 @@ for (const house of cases) {
   })
 }
 
-test('all galleries reserve photo space and keep short captions when images cannot load', async ({
+test('all galleries reserve photo space and keep photo numbers when images cannot load', async ({
   page,
 }) => {
-  await page.route('**/*.jpg', (route) => route.abort())
+  await page.route('**/assets/stays/**/*.webp', (route) => route.abort())
   await page.setViewportSize({ width: 390, height: 844 })
   for (const id of ['large-log-house', 'medium-house', 'small-house']) {
     await page.goto(`/houses/${id}`)
@@ -96,7 +96,7 @@ test('all galleries reserve photo space and keep short captions when images cann
       expect(box.width).toBeGreaterThan(150)
       const caption = figure.locator('figcaption')
       expect((await caption.boundingBox())!.height).toBeLessThan(90)
-      await expect(caption).not.toContainText(/(?:больш|средн|мал)[а-я]+ дом/i)
+      await expect(caption).toHaveText(/^\d{2}$/)
       const image = (await figure.locator('img').boundingBox())!
       expect(image.height).toBeGreaterThan(150)
     }

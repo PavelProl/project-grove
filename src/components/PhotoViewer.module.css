@@ -63,20 +63,12 @@
   justify-content: space-between;
   gap: 20px;
 }
-.caption {
-  flex: 1 1 180px;
-  min-width: 0;
+.counter {
   margin: 0;
-  max-width: 65ch;
-  overflow-wrap: anywhere;
-  font-size: 12px;
-  line-height: 1.5;
-}
-.caption span {
-  display: block;
-  margin-bottom: 6px;
-  font-variant-numeric: tabular-nums;
   color: #b5c4ba;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
 }
 .navigation {
   display: flex;
@@ -91,7 +83,7 @@
   .bottom {
     gap: 12px;
   }
-  .caption {
+  .counter {
     font-size: 11px;
   }
 }
@@ -110,7 +102,7 @@
   .navigation button:last-child {
     right: 24px;
   }
-  .caption {
+  .counter {
     font-size: 14px;
   }
 }

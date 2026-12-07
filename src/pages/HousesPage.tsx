@@ -2,11 +2,35 @@ import type { RefObject } from 'react'
 import { houses } from '../data/houses'
 import { RevealHeading } from '../components/RevealHeading'
 import { HouseCard } from '../components/HouseCard'
+import { LeisureSection } from '../components/LeisureSection'
 import { ContactLinks } from '../components/ContactLinks'
 import { mapEmbedUrl, mapUrl, routeUrl } from '../data/site'
 import { Arrow } from '../components/Arrow'
 import heroConcept from '../assets/large-house/cover-concept.jpg'
 import styles from './HousesPage.module.css'
+
+const sharedAmenities = [
+  {
+    label: 'Wi-Fi и ТВ',
+    icon: 'M3 9a14 14 0 0 1 18 0 M6 12a9 9 0 0 1 12 0 M9 15a4.5 4.5 0 0 1 6 0 M12 18h.01',
+  },
+  {
+    label: 'Мангальные зоны',
+    icon: 'M4 11h16a8 8 0 0 1-16 0Z M9 18l-2 4m8-4 2 4 M8 8c-1.5-2 1.5-2 0-4m4 4c-1.5-2 1.5-2 0-4m4 4c-1.5-2 1.5-2 0-4',
+  },
+  {
+    label: 'Панорамные домики с террасами',
+    icon: 'M2 11 10 4l8 7 M4 10v10m12-10v10 M7 20v-8h6v8m-3-8v8 M16 15h6v5m-3-5v5 M2 20h20',
+  },
+  {
+    label: 'Бесплатные сапы',
+    icon: 'M5 14c1.5-4 6.5-6 12-5 1.7.3 2.6 1 2.6 2 0 2.7-4.6 5-10.6 5-2.6 0-4.4-.6-4-2Z M8 13 18 3m-1-1 2 2 M2 19c1.7 0 1.7 1 3.4 1s1.7-1 3.4-1 1.7 1 3.4 1 1.7-1 3.4-1 1.7 1 3.4 1 1.7-1 3.4-1',
+  },
+  {
+    label: 'Бани и купели',
+    icon: 'M3 13c0-1.7 4-3 9-3s9 1.3 9 3v5c0 1.7-4 3-9 3s-9-1.3-9-3v-5Zm0 0c0 1.7 4 3 9 3s9-1.3 9-3 M8 16v4m8-4v4 M8 8c-1.4-2 1.4-2 0-4m4 4c-1.4-2 1.4-2 0-4m4 4c-1.4-2 1.4-2 0-4',
+  },
+]
 
 interface HousesPageProps {
   visualRef: RefObject<HTMLDivElement | null>
@@ -51,40 +75,28 @@ export function HousesPage({ visualRef, activeHouseId, busy }: HousesPageProps) 
         </div>
         <p className={styles.concept}>Концепция · сгенерированное изображение</p>
       </section>
-      <div
-        className={styles.marquee}
-        aria-label="Тишина у озера · Домики среди природы · Время для близких · Баня · Сапы · Прогулки на природе · Неспешные дни"
-      >
-        <div className={styles.marqueeTrack} aria-hidden="true">
-          {[0, 1].map((copy) => (
-            <div className={styles.marqueeGroup} key={copy}>
-              {[
-                'Тишина у озера',
-                'Домики среди природы',
-                'Время для близких',
-                'Баня',
-                'Сапы',
-                'Прогулки на природе',
-                'Неспешные дни',
-              ].map((word) => (
-                <span className={styles.marqueeItem} key={word}>
-                  {word}
-                  <svg
-                    viewBox="0 0 28 30"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M9 28V3m8 25V1M6 28h15M9 8l-4-3m4 9 4-3m4-5 4-3m-4 11-4-3m4 9 5-3M9 22l-4-3" />
-                  </svg>
-                </span>
-              ))}
-            </div>
+      <section className={styles.amenities} aria-labelledby="amenities-heading">
+        <h2 id="amenities-heading">Для вашего отдыха</h2>
+        <ul>
+          {sharedAmenities.map(({ label, icon }) => (
+            <li key={label}>
+              <span className={styles.amenityIcon} aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.45"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d={icon} />
+                </svg>
+              </span>
+              {label}
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </section>
       <section className={styles.place} aria-labelledby="place-heading">
         <p className="eyebrow" data-reveal>
           О месте
@@ -129,6 +141,7 @@ export function HousesPage({ visualRef, activeHouseId, busy }: HousesPageProps) 
           </div>
         ))}
       </section>
+      <LeisureSection />
       <section id="location" className={styles.locationSection} aria-labelledby="location-heading">
         <div className={styles.locationInfo}>
           <p className="eyebrow" data-reveal>
@@ -161,7 +174,7 @@ export function HousesPage({ visualRef, activeHouseId, busy }: HousesPageProps) 
           Пора на природу
         </p>
         <RevealHeading id="contact-heading" lines={['Ваши тихие дни', 'начинаются со звонка.']} />
-        <p data-reveal>Подскажем свободные даты, стоимость и поможем выбрать домик у озера.</p>
+        <p data-reveal>Подскажем свободные даты и поможем выбрать домик у озера.</p>
         <ContactLinks />
       </section>
     </>
