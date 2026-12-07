@@ -1,13 +1,14 @@
 import type { CSSProperties } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import type { House } from '../data/houses'
+import type { House, HousePhoto } from '../data/houses'
 import { RevealHeading } from './RevealHeading'
 import { Arrow } from './Arrow'
 import { PhotoViewer } from './PhotoViewer'
 import styles from './HouseGallery.module.css'
 
 export function HouseGallery({ house }: { house: House }) {
+  const [photos] = useState(() => arrangePhotos(house.gallery))
   const rail = useRef<HTMLDivElement>(null)
   const [openedPhoto, setOpenedPhoto] = useState<number | null>(null)
   const sourceAt = useCallback(
@@ -18,7 +19,7 @@ export function HouseGallery({ house }: { house: House }) {
   const [navigation, setNavigation] = useState({
     active: 0,
     canPrevious: false,
-    canNext: house.gallery.length > 1,
+    canNext: photos.length > 1,
   })
 
   useEffect(() => {
@@ -52,7 +53,7 @@ export function HouseGallery({ house }: { house: House }) {
       observer.disconnect()
       element.removeEventListener('scroll', refresh)
     }
-  }, [house.gallery.length])
+  }, [photos.length])
 
   function move(step: number) {
     const element = rail.current
@@ -90,7 +91,7 @@ export function HouseGallery({ house }: { house: House }) {
           role="region"
           aria-label="Фотографии дома, можно прокручивать по горизонтали"
         >
-          {house.gallery.map((photo, index) => (
+          {photos.map((photo, index) => (
             <figure
               key={photo.src}
               className={styles.photo}
@@ -111,17 +112,14 @@ export function HouseGallery({ house }: { house: House }) {
                   height={photo.height}
                 />
               </button>
-              <figcaption>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                {photo.caption}
-              </figcaption>
+              <figcaption>{String(index + 1).padStart(2, '0')}</figcaption>
             </figure>
           ))}
         </div>
         <div className={styles.controls}>
           <span className={styles.counter} aria-live="polite" title="Номер выбранной фотографии">
             {String(navigation.active + 1).padStart(2, '0')} /{' '}
-            {String(house.gallery.length).padStart(2, '0')}
+            {String(photos.length).padStart(2, '0')}
           </span>
           <button
             className="round-button"
@@ -149,7 +147,7 @@ export function HouseGallery({ house }: { house: House }) {
       </Link>
       {openedPhoto !== null && (
         <PhotoViewer
-          photos={house.gallery}
+          photos={photos}
           initialIndex={openedPhoto}
           sourceAt={sourceAt}
           onClose={closeViewer}
@@ -157,6 +155,23 @@ export function HouseGallery({ house }: { house: House }) {
       )}
     </section>
   )
+}
+
+function arrangePhotos(gallery: readonly HousePhoto[]) {
+  const shuffled = [...gallery]
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const pick = Math.floor(Math.random() * (index + 1))
+    const photo = shuffled[index]
+    shuffled[index] = shuffled[pick]
+    shuffled[pick] = photo
+  }
+
+  const firstPhotos = []
+  for (const kind of ['facade', 'interior'] as const) {
+    const index = shuffled.findIndex((photo) => photo.opener === kind)
+    if (index !== -1) firstPhotos.push(shuffled.splice(index, 1)[0])
+  }
+  return [...firstPhotos, ...shuffled]
 }
 
 function measureGallery(element: HTMLDivElement) {

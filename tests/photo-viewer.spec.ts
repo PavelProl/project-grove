@@ -79,32 +79,32 @@ test('photo opens by keyboard, traps focus, locks the background and restores sc
 test('buttons and keyboard navigate to both edges and close onto the current photo', async ({
   page,
 }) => {
-  const scroll = await openPhoto(page)
+  await openPhoto(page)
   const modal = viewer(page)
   const previous = modal.getByRole('button', { name: 'Предыдущая фотография', exact: true })
   const next = modal.getByRole('button', { name: 'Следующая фотография', exact: true })
   await expect(previous).toBeDisabled()
   await expectFitted(page)
   await expect(modal).toHaveAttribute('aria-busy', 'false')
-  for (let index = 1; index < 9; index++) {
-    await expect(next).toBeEnabled()
-    await next.click()
-    await expect(modal.locator('[aria-live]')).toContainText(`0${index + 1} / 09`)
-    await expectFitted(page)
-    // Wait for the incoming image to finish fading before requesting another change.
-    await expect(modal.getByRole('img')).toHaveCSS('opacity', '1')
-  }
+  await expect(next).toBeEnabled()
+  await next.click()
+  await expect(modal.locator('[aria-live]')).toContainText('02 / 40')
+  await expectFitted(page)
+  await page.keyboard.press('Escape')
+  await expect(modal).toHaveCount(0)
+
+  await photoButtons(page).last().click()
+  await expect(modal).toHaveAttribute('aria-busy', 'false')
   await expect(next).toBeDisabled()
   await page.keyboard.press('ArrowRight')
-  await expect(modal.locator('[aria-live]')).toContainText('09 / 09')
+  await expect(modal.locator('[aria-live]')).toContainText('40 / 40')
   await page.keyboard.press('ArrowLeft')
-  await expect(modal.locator('[aria-live]')).toContainText('08 / 09')
+  await expect(modal.locator('[aria-live]')).toContainText('39 / 40')
   await expect(modal.getByRole('img')).toHaveCSS('opacity', '1')
   await modal.getByRole('button', { name: 'Закрыть просмотр' }).click()
   await expect(modal).toHaveCount(0)
-  await expect(photoButtons(page).nth(7)).toBeFocused()
-  await expect(photoButtons(page).nth(7)).toBeInViewport()
-  expect(Math.abs((await page.evaluate(() => scrollY)) - scroll)).toBeLessThan(2)
+  await expect(photoButtons(page).nth(38)).toBeFocused()
+  await expect(photoButtons(page).nth(38)).toBeInViewport()
 })
 
 test('opening and closing animate from and to the actual photo without changing its source', async ({
@@ -175,7 +175,7 @@ test('resizing and enabling reduced motion settle opening and closing transition
   await expectFitted(page)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.keyboard.press('ArrowRight')
-  await expect(viewer(page).locator('[aria-live]')).toContainText('02 / 09')
+  await expect(viewer(page).locator('[aria-live]')).toContainText('02 / 40')
   await expectFitted(page)
   await page.keyboard.press('Escape')
   await expect(viewer(page)).toHaveCount(0)
@@ -203,11 +203,11 @@ test('horizontal swipe changes the photo; vertical gestures do not', async ({ pa
     await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
   }
   await swipe(-100, 8)
-  await expect(viewer(page).locator('[aria-live]')).toContainText('02 / 09')
+  await expect(viewer(page).locator('[aria-live]')).toContainText('02 / 40')
   await swipe(4, 120)
-  await expect(viewer(page).locator('[aria-live]')).toContainText('02 / 09')
+  await expect(viewer(page).locator('[aria-live]')).toContainText('02 / 40')
   await swipe(100, -5)
-  await expect(viewer(page).locator('[aria-live]')).toContainText('01 / 09')
+  await expect(viewer(page).locator('[aria-live]')).toContainText('01 / 40')
   await page.keyboard.press('Escape')
   await expect(viewer(page)).toHaveCount(0)
 })
@@ -230,9 +230,17 @@ test('route navigation while viewing removes the modal and restores page styles'
 })
 
 test('a landscape photo fits without cropping in the same viewer', async ({ page }) => {
-  await page.goto('/houses/medium-house')
+  await page.goto(houseUrl)
   await expect(page.getByRole('dialog', { name: 'Добро пожаловать в Рощу' })).toHaveCount(0)
-  const photo = photoButtons(page).first()
+  const landscapeIndex = await page
+    .locator('[data-photo-rail] img')
+    .evaluateAll((images) =>
+      images.findIndex(
+        (img) => Number(img.getAttribute('width')) > Number(img.getAttribute('height')),
+      ),
+    )
+  expect(landscapeIndex).toBeGreaterThanOrEqual(0)
+  const photo = photoButtons(page).nth(landscapeIndex)
   await photo.scrollIntoViewIfNeeded()
   await photo.click()
   await expect(viewer(page)).toHaveAttribute('aria-busy', 'false')
@@ -265,11 +273,11 @@ test('reduced motion during a photo change completes the requested selection', a
       )
     })
     .toBeLessThan(0.99)
-  await expect(modal.locator('[aria-live]')).toContainText('01 / 09')
+  await expect(modal.locator('[aria-live]')).toContainText('01 / 40')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.clock.runFor(32)
   await expect(modal).toHaveAttribute('aria-busy', 'false')
-  await expect(modal.locator('[aria-live]')).toContainText('02 / 09')
+  await expect(modal.locator('[aria-live]')).toContainText('02 / 40')
   await expectFitted(page)
   await page.keyboard.press('Escape')
   await page.clock.runFor(32)

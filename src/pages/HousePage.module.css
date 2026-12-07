@@ -88,3 +88,68 @@
 .divider path {
   vector-effect: non-scaling-stroke;
 }
+
+.details {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(12px, 2vw, 24px);
+  margin: 0 var(--gutter) clamp(24px, 4vw, 64px);
+}
+.amenitiesPanel,
+.rulesPanel {
+  padding: clamp(20px, 4vw, 48px);
+  border-radius: 20px;
+}
+.amenitiesPanel {
+  border: 1px solid var(--line);
+}
+.rulesPanel {
+  background: var(--forest);
+  color: var(--paper);
+}
+.details h2 {
+  margin: 0 0 22px;
+  font-size: clamp(25px, 3vw, 42px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.capacity {
+  display: inline-block;
+  border-radius: 999px;
+  background: var(--lime);
+  padding: 6px 14px;
+  margin: 0 0 8px;
+}
+.amenitiesList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.amenitiesList li {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.rulesPanel dl,
+.rulesPanel dd {
+  margin: 0;
+}
+.rulesPanel dl {
+  display: grid;
+  gap: 12px;
+}
+.rulesPanel dt {
+  font-weight: 500;
+  color: var(--lime);
+}
+.rulesPanel dd {
+  margin-top: 4px;
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

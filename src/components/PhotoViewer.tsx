@@ -326,11 +326,8 @@ export function PhotoViewer({ photos, initialIndex, sourceAt, onClose }: PhotoVi
           ✕
         </button>
         <div ref={footer} className={styles.bottom}>
-          <p className={styles.caption} aria-live="polite">
-            <span>
-              {String(index + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
-            </span>
-            {photo.caption}
+          <p className={styles.counter} aria-live="polite">
+            {String(index + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
           </p>
           <div className={styles.navigation}>
             <button
