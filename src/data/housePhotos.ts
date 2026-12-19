@@ -350,20 +350,6 @@ export const mediumGallery: readonly HousePhoto[] = [
     opener: 'interior',
   },
   {
-    src: new URL('../assets/stays/medium/14.webp', import.meta.url).href,
-    alt: 'Кровать у окна',
-    width: 1080,
-    height: 1440,
-    opener: 'interior',
-  },
-  {
-    src: new URL('../assets/stays/medium/15.webp', import.meta.url).href,
-    alt: 'Дом среди берёз',
-    width: 1080,
-    height: 1440,
-    opener: 'facade',
-  },
-  {
     src: new URL('../assets/stays/medium/16.webp', import.meta.url).href,
     alt: 'Гостиная с диваном у окон',
     width: 960,
@@ -413,6 +399,48 @@ export const mediumGallery: readonly HousePhoto[] = [
     width: 960,
     height: 1280,
     opener: 'interior',
+  },
+  {
+    src: new URL('../assets/stays/medium/24.webp', import.meta.url).href,
+    alt: 'Кресло и вход в парную',
+    width: 1080,
+    height: 1440,
+  },
+  {
+    src: new URL('../assets/stays/medium/25.webp', import.meta.url).href,
+    alt: 'Новогодняя ёлка у входа',
+    width: 1080,
+    height: 1440,
+  },
+  {
+    src: new URL('../assets/stays/medium/26.webp', import.meta.url).href,
+    alt: 'Кресла и ванна у панорамных окон',
+    width: 1080,
+    height: 1440,
+  },
+  {
+    src: new URL('../assets/stays/medium/27.webp', import.meta.url).href,
+    alt: 'Ванна у окна и берёзовая лестница',
+    width: 1080,
+    height: 1440,
+  },
+  {
+    src: new URL('../assets/stays/medium/28.webp', import.meta.url).href,
+    alt: 'Кресла у окна с видом на заснеженное озеро',
+    width: 1080,
+    height: 1440,
+  },
+  {
+    src: new URL('../assets/stays/medium/29.webp', import.meta.url).href,
+    alt: 'Панорамные окна в комнате отдыха зимой',
+    width: 1080,
+    height: 1440,
+  },
+  {
+    src: new URL('../assets/stays/medium/30.webp', import.meta.url).href,
+    alt: 'Кресла и новогодняя ёлка на террасе',
+    width: 1080,
+    height: 1440,
   },
 ]
 
@@ -655,5 +683,19 @@ export const smallGallery: readonly HousePhoto[] = [
     alt: 'Столик на крытой террасе',
     width: 960,
     height: 1280,
+  },
+  {
+    src: new URL('../assets/stays/small/37.webp', import.meta.url).href,
+    alt: 'Кровать у окна',
+    width: 1080,
+    height: 1440,
+    opener: 'interior',
+  },
+  {
+    src: new URL('../assets/stays/small/38.webp', import.meta.url).href,
+    alt: 'Дом среди берёз',
+    width: 1080,
+    height: 1440,
+    opener: 'facade',
   },
 ]
