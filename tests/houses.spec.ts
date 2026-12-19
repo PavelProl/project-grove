@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test'
 
 const cases = [
   { id: 'large-log-house', name: 'Усадьба Парная', count: 40, folder: 'large' },
-  { id: 'medium-house', name: 'Лад', count: 23, folder: 'medium' },
-  { id: 'small-house', name: 'Тишь и Гладь', count: 36, folder: 'small' },
+  { id: 'medium-house', name: 'Лад', count: 28, folder: 'medium' },
+  { id: 'small-house', name: 'Тишь и Гладь', count: 38, folder: 'small' },
 ]
 
 for (const house of cases) {
